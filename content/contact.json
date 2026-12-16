@@ -1,0 +1,34 @@
+{
+  "title": "个人所得税计算器｜计算问题反馈",
+  "description": "用表单反馈工资预扣算式、页面异常、复核账本订阅或隐私问题。请用虚构金额描述问题，不附原始工资条。",
+  "h1": "计算问题反馈",
+  "heroText": "请用本页表单留言，并留下可收回复的联系方式。不要附原始工资条、身份证号或银行卡信息。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "calculation-feedback",
+      "title": "结果或页面异常",
+      "body": "用虚构金额复现：注明月份、各项输入、页面结果与预期值；如页面卡住，写明设备、浏览器和出错前的一步。核对前可查看[计算依据](/about/)。"
+    },
+    {
+      "id": "account-feedback",
+      "title": "订阅或隐私请求",
+      "body": "订阅问题请写订单编号和扣款日期，不要填卡号。涉及个人资料时，请说明要查询或删除的记录类型，先看[工资数据隐私](/privacy/)。"
+    },
+    {
+      "id": "response-scope",
+      "title": "留言之后",
+      "body": "回复时间取决于能否复现问题，不承诺固定时限。本站不能代办申报或更正单位扣缴记录；如需另试一组数字，可[返回计算](/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "计算问题反馈",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "个人所得税计算器"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+:root{--text-muted:#31514b;--radius-control:8px}body{margin:0}h1,h2,h3{text-wrap:balance;font-weight:750}p{text-wrap:pretty}button,summary,select{cursor:pointer}button,.ss-primary{font-weight:650}.brand,.wide,.spread,.period,.period label{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.brand{font-size:1.15rem;font-weight:750;text-decoration:none;gap:.55rem}.wide{gap:2rem}.spread{justify-content:space-between}.mobile{display:none}.skip:not(:focus){position:absolute;left:-200vw}.links{display:grid;align-content:start;gap:.8rem}.ss-footer{background:#d6f7ee}.ss-footer a,nav a{line-height:2;text-underline-offset:4px}.flow,.answer{display:grid;gap:1.2rem;min-width:0}.period label{gap:.5rem}.period strong{font-size:1.2rem}select{padding:0.55rem 2rem .55rem .7rem;min-height:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23005446' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-position:right .6rem center;background-repeat:no-repeat}input::placeholder{color:#516a66}.ss-tool .ss-primary{width:100%}.quiet{padding:.4rem;text-decoration:underline;color:var(--accent)}.quiet:hover{background:#b0dfd3}.warn{color:#942138;font-size:15px}.answer,.breakdown{padding:1rem}.answer{margin-top:1rem}.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.figures dd{font-size:clamp(18px,2vw,30px);font-weight:750;overflow-wrap:anywhere}.breakdown{background:white;border-radius:8px;margin-top:1rem}summary{padding-block:.6rem}.ss-tool label,.ss-tool summary{font-weight:600}.ss-tool input{font-size:18px}.ss-tool details[open] summary{margin-bottom:1rem}.ss-tool .ss-fields{grid-template-columns:repeat(2,minmax(0,1fr))}progress{display:block;width:100%}
+@media(max-width:700px){.wide{display:none}.mobile{display:block;position:relative}.mobile nav{display:grid;position:absolute;right:0;top:100%;background:white;padding:1rem;min-width:12rem;z-index:10;border-radius:8px;gap:.5rem}.period{justify-content:space-between;gap:.5rem}.period strong{width:100%}.period label{display:grid}.figures{grid-template-columns:repeat(2,minmax(0,1fr))}.flow,.answer{gap:.8rem}.ss-tool .ss-field-label{font-size:15px}.ss-tool input::placeholder{font-size:15px}.ss-tool .ss-fields{gap:.75rem}.brand{font-size:16px}}
+.ss-band{background:var(--surface-alt)}.paper h1{font-size:clamp(2rem,5vw,4.25rem)}.paper p{max-width:44em}.topics,.clauseGrid nav{display:flex;flex-wrap:wrap;gap:1rem 2rem}.clauseGrid{display:grid;gap:3rem;grid-template-columns:1fr 3fr}.clauseGrid nav{flex-direction:column;align-self:start}.clauseGrid article{margin-bottom:2.5rem}.clauseGrid h2{margin-bottom:.75rem;font-size:1.55rem}.feedback,.ss-plan{background:white;border-radius:16px;padding:clamp(1rem,3vw,2rem)}.feedback{max-width:44rem;margin-inline:auto}.feedback :is(input,textarea){width:100%;padding:.75rem}.feedback p:empty{margin:0}.ss-plan .cost{font-size:2.25rem}.ss-plan ul{padding-left:1.25rem;list-style:disc;line-height:1.9}.ss-plan-periods label{padding:.7rem 1.2rem;cursor:pointer;border-radius:8px;background:white}.ss-plan-periods label:has(:checked){background:var(--accent);color:white}.ss-plan-periods input{accent-color:var(--accent)}.ss-plans-wrap:has(input[value=month]:checked) [data-period=year],.ss-plans-wrap:has(input[value=year]:checked) [data-period=month]{display:none}.ss-scroll table{width:100%;text-align:left;background:white}.ss-scroll :is(td,th,caption){padding:1rem}.ss-scroll tr:nth-child(even){background:#effaf7}.ss-scroll th{background:#005446;color:white}.ss-scroll caption{text-align:left;font-weight:bold}.ss-faq summary{font-weight:650}
+@media(max-width:700px){.clauseGrid{grid-template-columns:1fr;gap:2rem}.clauseGrid nav{flex-direction:row}.ss-scroll :is(td,th){padding:.65rem}}
+
+.paper .ss-faq,.paper .ss-faq-item{border:none}.paper .ss-faq-item{padding-block:.8rem}
