@@ -41,13 +41,13 @@ export default function Payroll({u}:{u:UiStrings}){
   const hint=f==='paid'?u.optional:f==='gross'?u.yuan:f==='expense'?u.defaultExpense:f==='special'?u.defaultSpecial:f==='adjust'?u.signed:fields.indexOf(f)>3?u.zero:u.none;
   return <Field htmlFor={`${f}-${m}`} key={f} label={u[f]}><input data-tool-input={m===start?f:`${f}-${m}`} id={`${f}-${m}`} inputMode={f==='adjust'?'text':'decimal'} autoComplete="off" value={s[f]} placeholder={hint} onChange={e=>change(m,{...s,[f]:e.target.value})} aria-invalid={!!show} aria-describedby={show?`err-${m}-${f}`:undefined}/>{show&&error?<span className="warn" id={`err-${m}-${f}`}>{u[error]}</span>:null}</Field>})}</Fields>}
  const hint=invalid?`${invalid.error==='required'?u.missing:u.fix}${active.length>1?invalid.m+u.month:''}${u[invalid.f]}`:u.run;
- return <div data-tool="payroll" data-capability="payroll" data-operation="formula" data-state={state} data-error={state==="error"?invalid?.error:undefined}><ToolFrame id="payroll" label={u.home}>
+ return <div data-tool="payroll" data-capability="payroll" data-operation="tool-spec" data-state={state} data-error={state==="error"?invalid?.error:undefined}><ToolFrame id="payroll" label={u.home}>
  <form onSubmit={e=>{e.preventDefault();void run()}}>
  <fieldset disabled={busy} className="flow">
  <div className="period"><strong>{u.year}</strong>{range('start',start)}{range('end',end)}</div>
  {active.map(m=><div key={m} className="slip">{active.length>1&&<div className="spread"><strong>{m}{u.month}</strong>{m>start&&<button className="quiet" type="button" onClick={()=>change(m,{...slips[m-2]})}>{u.copyPrior}</button>}</div>}{inputs(m,fields.slice(0,4))}{['social','paid'].some(k=>Number(amount(slips[m-1][k as FieldName]))>Number(amount(slips[m-1].gross)))&&slips[m-1].gross&&<span className="warn">{u.editHint}</span>}</div>)}
  <details open={more} onToggle={e=>setMore(e.currentTarget.open)}><summary>{u.options}</summary><div className="flow">{active.map(m=><div key={m}>{active.length>1&&<strong>{m}{u.month}</strong>}{inputs(m,fields.slice(4))}</div>)}<label>{u.estimate}<select data-tool-input="estimate" value={estimate?'estimate':'keep'} onChange={e=>{clear();setEstimate(e.target.value==='estimate')}}><option value="keep">{u.keep}</option><option value="estimate">{u.byDue}</option></select></label></div></details>
- <PrimaryAction type="submit" data-tool-run="payroll" aria-disabled={!!invalid||busy}>{busy?u.working:hint}</PrimaryAction>
+ <PrimaryAction type="submit" data-jtbd-action="payroll" data-tool-primary="payroll" data-tool-run="payroll" aria-disabled={!!invalid||busy}>{busy?u.working:hint}</PrimaryAction>
  </fieldset></form>
  {busy&&<div role="status">{u.progress} {step} / {active.length} {u.monthUnit}<progress value={step??0} max={active.length} aria-label={u.progress}/></div>}
  {result&&<div className="answer" data-tool-output="payroll" ref={out}>
