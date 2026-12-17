@@ -1,0 +1,16 @@
+{
+  "name": "个人所得税计算器",
+  "short_name": "个人所得税计算器",
+  "description": "按同一单位的工资条核对工资预扣个税，分清本月应扣、累计已扣和预计到手，从差额回查月份及扣除项。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#91e5ce",
+  "theme_color": "#91e5ce",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

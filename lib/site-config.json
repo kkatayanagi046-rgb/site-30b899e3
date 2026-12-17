@@ -1,0 +1,851 @@
+{
+  "title": "个人所得税计算器",
+  "description": "按同一单位的工资条核对工资预扣个税，分清本月应扣、累计已扣和预计到手，从差额回查月份及扣除项。",
+  "brandName": "个人所得税计算器",
+  "domain": "site-30b899e3.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "个人所得税计算器｜免费核对工资预扣",
+      "description": "用个人所得税计算器免费核对工资条：算本月应扣和预计到手，对照累计已扣，从逐月差额查回具体扣除项。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "个人所得税计算器",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4f8a54ec961aa23dff5f7d51cad2fdcc114a6da66cfbee94a77bbfe841ad8270",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:4be023862554f7ada3e8700ce9607d1b1c0d9ce91ed3fa56661268089058f0d8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "个人所得税计算器｜计算口径与维护",
+      "description": "查看工资累计预扣的计算依据、生效日期、公开算例复核方法和站点维护方式。",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "计算口径与维护",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "269287198d405b927dd0aa856edbd9486d30210e00186a66bcdc6fc95bb97632",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2c93f456fddabc2d76c013f139c2f78f640eed5dbefc9b7087a5c7f7db4a5fd2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "个人所得税计算器｜计算问题反馈",
+      "description": "用表单反馈工资预扣算式、页面异常、复核账本订阅或隐私问题。请用虚构金额描述问题，不附原始工资条。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "计算问题反馈",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4572f7203c2735b41d7bd6b1e53bafa8def95ca13c01975870b1d7ec7a97f3de",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5d3c924d815d36c3609d0f7c2cdb424a46b274ee25de7076864688af3f9aa4df",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "个人所得税计算器｜隐私政策",
+      "description": "了解核对工资预扣时如何保护工资资料，以及如何提出隐私请求。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d77c3aea96781e0acd25e1becf206ef711435d280593cac3ce1ad2763d237ccc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e93ff9d79ffe922bdda68bf39b9978f44cdca5ee05358df117a5f58403c55df5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "个人所得税计算器｜服务条款",
+      "description": "了解工资预扣估算适用的收入类型、结果含义和使用边界。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "服务条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "39dc51f012df4dc05e61f503d807f51d81cc9bb54d122d92ab6ebb86c9963e03",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:aefb19e6e639ae59361826df184f99c283b82a05096f492ca75fc032826c84ef",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "个人所得税计算器｜定价",
+      "description": "对比免费工资预扣核算与复核账本，查看订阅费用、账本和导出额度。",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "个人所得税计算器｜定价",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "87af3a4b705a6f3c36cd7c08cb118c635f51ca34c69ee167c6fcaad862d08d50",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:1a9782edfc8be43f11a6228ad406f937ef27306654c92493dc129648e9b4420b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "个人所得税计算器｜Cookie 政策",
+      "description": "了解如何查看或移除浏览器中的本站数据，以及清理前要注意什么。",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "个人所得税计算器｜Cookie 政策",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5f9f5cd54b687c6d1923e4f561abb2c36261899bb90041217b4ec95de299f198",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1f9170084c33ae637eda31ea6c967902ac7c485148e6394b9c629ac65dac849f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "个人所得税计算器｜订阅退款与取消续费",
+      "description": "了解复核账本的订阅退款、取消续费与账单问题处理方式，以及申请时需要提供的订单信息。",
+      "index": false,
+      "canonical": "/https://site.example/refund/",
+      "navLabel": "个人所得税计算器｜订阅退款与取消续费",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "da4ee55254540874f9a6a8d45f78f9fda31bedd03092f8715632dca1988a5b1a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3425725323071c0f2c8a26655dec316f8d55e22c76a0ff2f09a99a7b21c6e981",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    }
+  ],
+  "nav": [
+    {
+      "label": "个人所得税计算器",
+      "href": "/"
+    },
+    {
+      "label": "定价",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#91e5ce",
+    "surface": "#ffffff",
+    "text": "#092f2a",
+    "accent": "#005446",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "navigationModel": "手机页头用套件品牌组件独占起端，站名只渲染一次，右端只留菜单触发器，登录和链接全部入抽屉；不得绝对定位覆盖站名。长链接允",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "核算期间在结果位置用 role=status 实时报已核对月份数与总月数，工具标 aria-busy，不人为延迟。",
+      "输入与下拉按下底色加深到 #91E5CE，聚焦保留外环，禁用灰底；替换示意折角为代码绘制箭头。"
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#91e5ce",
+      "surface": "#ffffff",
+      "text": "#092f2a",
+      "accent": "#005446",
+      "secondary": "#d6f7ee",
+      "gradient": {
+        "angle": 150,
+        "from": "#80d4be",
+        "to": "#66baa5"
+      },
+      "font": "'Noto Sans SC', sans-serif",
+      "headingFont": "'Noto Sans SC', sans-serif"
+    },
+    "variantDefaults": {},
+    "aestheticDirection": "水绿复写联",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1,
+        "section": 1
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "哪一月多扣了税？",
+      "lede": "从工资条上的实扣查回当月扣除。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "tool",
+          "variant": "双联差额带回指来源月",
+          "capability": "payroll"
+        },
+        {
+          "type": "steps",
+          "source": "inputs"
+        },
+        {
+          "type": "steps",
+          "source": "worked-example"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "steps",
+              "source": "reconcile"
+            },
+            {
+              "type": "media",
+              "source": "reconcile"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "actions",
+          "source": "return-to-tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "留言表单与发送状态"
+          },
+          {
+            "type": "prose",
+            "source": "calculation-feedback"
+          },
+          {
+            "type": "prose",
+            "source": "account-feedback"
+          },
+          {
+            "type": "prose",
+            "source": "response-scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "method"
+          },
+          {
+            "type": "steps",
+            "source": "rules"
+          },
+          {
+            "type": "prose",
+            "source": "exclusions"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "inputs"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "prose",
+            "source": "device"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "estimate"
+          },
+          {
+            "type": "prose",
+            "source": "difference"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "manage"
+          },
+          {
+            "type": "prose",
+            "source": "before-clear"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "refund-requests"
+          },
+          {
+            "type": "prose",
+            "source": "cancel-renewal"
+          },
+          {
+            "type": "prose",
+            "source": "order-details"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "双联差额带回指来源月",
+            "capability": "payroll"
+          },
+          {
+            "type": "steps",
+            "source": "inputs"
+          },
+          {
+            "type": "steps",
+            "source": "worked-example"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "steps",
+                "source": "reconcile"
+              },
+              {
+                "type": "media",
+                "source": "reconcile"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "actions",
+            "source": "return-to-tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "payroll",
+      "title": "个人所得税计算器",
+      "jtbd": "2026同单位起月至核对月逐月重复金额字段，整数分累计应发减免税、每任职月5000元或确认累计费用、专项（默认个人实缴）、附加及其他扣除后非负税基按公告61号表一七档乘率减速算数及累计减免四舍五入到分，减此前实扣取非负为本月应扣，到手为应发减个人缴费和应扣加实发调整，实扣减应扣为可回查差额，缺实扣标缺项仅自选按应扣补估不计差额。",
+      "inputs": [
+        {
+          "id": "start",
+          "kind": "number",
+          "label": "任职起月"
+        },
+        {
+          "id": "end",
+          "kind": "number",
+          "label": "核对月"
+        },
+        {
+          "id": "gross",
+          "kind": "number",
+          "label": "应发工资",
+          "required": true
+        },
+        {
+          "id": "social",
+          "kind": "number",
+          "label": "个人社保公积金",
+          "required": true
+        },
+        {
+          "id": "extra",
+          "kind": "number",
+          "label": "专项附加扣除",
+          "required": true
+        },
+        {
+          "id": "paid",
+          "kind": "number",
+          "label": "实扣个税"
+        },
+        {
+          "id": "exempt",
+          "kind": "number",
+          "label": "免税收入"
+        },
+        {
+          "id": "special",
+          "kind": "number",
+          "label": "计税专项扣除"
+        },
+        {
+          "id": "other",
+          "kind": "number",
+          "label": "其他法定扣除"
+        },
+        {
+          "id": "relief",
+          "kind": "number",
+          "label": "减免税额"
+        },
+        {
+          "id": "adjust",
+          "kind": "number",
+          "label": "实发增减"
+        },
+        {
+          "id": "expense",
+          "kind": "number",
+          "label": "确认累计减除费用"
+        },
+        {
+          "id": "estimate",
+          "kind": "select",
+          "label": "历史缺项",
+          "options": [
+            {
+              "value": "keep",
+              "label": "保留缺项"
+            },
+            {
+              "value": "estimate",
+              "label": "按应扣补算"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "预扣核对",
+        "description": "本月应扣、累计已扣、预计到手、累计税基与应预扣、逐月差额、税档算式及可编辑来源月"
+      },
+      "acceptance": [
+        {
+          "id": "difference",
+          "given": {
+            "gross": "12000",
+            "social": "1000",
+            "extra": "1000",
+            "paid": "170"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "150.00"
+            },
+            {
+              "kind": "contains",
+              "value": "10,850.00"
+            },
+            {
+              "kind": "contains",
+              "value": "170.00"
+            },
+            {
+              "kind": "contains",
+              "value": "多扣20.00"
+            }
+          ]
+        },
+        {
+          "id": "bracket",
+          "given": {
+            "gross": "47000",
+            "social": "1000",
+            "extra": "1000"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "1,480.00"
+            },
+            {
+              "kind": "contains",
+              "value": "44,520.00"
+            },
+            {
+              "kind": "contains",
+              "value": "缺项"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "工资只在浏览器计算"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "formula"
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "cb4b840da5d42071c0998e7ff9124a5e35d6a27d8a230997f50b3884453e9c99",
+  "assetPlan": [],
+  "recipeCss": ":root{--background:#91E5CE;--surface:#FFFFFF;--surface-alt:#D6F7EE;--accent:#005446;--on-accent:#FFFFFF;--text:#092F2A;--line:#52766E;--radius:16px}body,.ss-header{background:var(--background);color:var(--text);font-family:'Noto Sans SC',sans-serif;font-variant-numeric:tabular-nums}p{line-height:1.8}p,a{overflow-wrap:anywhere}.ss-tool{background:white;border-radius:var(--radius)}input,select,textarea,.ss-secondary{background:white;color:var(--text);border:1px solid var(--line);border-radius:8px}select{appearance:none}.ss-tool input{text-align:right}.ss-primary{background:var(--accent);color:white;border-radius:8px}a,summary{color:var(--accent);text-decoration:underline}input:hover,select:hover,textarea:hover,.ss-secondary:hover,summary:hover,a:not(.ss-primary):hover{background:var(--surface-alt)}.ss-primary:hover{background:#003D32;color:white}input:active,select:active,textarea:active,summary:active{background:#91E5CE}button:active,.ss-secondary:active{transform:translateY(2px);filter:brightness(.85)}.ss-primary[aria-disabled=true],button:disabled{background:#B0DFD3;color:#164C42}input:disabled,select:disabled,textarea:disabled{background:#E4ECEA;color:#465E59}:focus-visible{outline:3px solid #005446;outline-offset:3px}.ss-tool [role=status]{color:#005446;font-weight:600}progress{accent-color:#005446}[aria-invalid=true]{border-color:#942138}@keyframes post{from{transform:translateY(4px);opacity:0}}[data-tool-output]:not(:empty){background:var(--surface-alt);border-radius:8px;animation:post 140ms ease-out}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "payroll"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "核对",
+      "links": [
+        {
+          "label": "个人所得税计算器",
+          "href": "/"
+        },
+        {
+          "label": "计算口径与维护",
+          "href": "/about/"
+        },
+        {
+          "label": "计算问题反馈",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "订阅",
+      "links": [
+        {
+          "label": "定价",
+          "href": "/pricing/"
+        },
+        {
+          "label": "订阅退款与取消续费",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "资料",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie 政策",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站独立运营，不隶属税务机关。估算不替代单位申报。"
+}
