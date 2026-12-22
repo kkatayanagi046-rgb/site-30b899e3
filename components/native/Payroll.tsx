@@ -106,13 +106,17 @@ export default function Payroll({u,title}:{u:UiStrings;title:string}){
  <button className="quiet" onClick={()=>{clear();setStart(1);setEnd(1);setSlips(fresh());setCarried([]);touched.current.clear();setEstimate(false);setMore(false);focus(1,'gross')}}>{u.reset}</button>
  </div>}
  </ToolFrame></div></HeroTool>
- <Section title={u.dropQuestion}>
+ <Section title={u.dropQuestion} aside={<>
  <p>{u.dropAnswer}</p><p>{u.sampleBasis}</p>
- <Comparison over={false} u={u}/><p>{u.bracket}</p>
+ <p>{u.bracket}</p>
  <div className="spread"><button className="quiet" disabled={busy} onClick={()=>trial(false)}>{u.loadNormal}</button><small>{u.trialHint}</small></div>
+ </>}>
+ <Comparison over={false} u={u}/>
  </Section>
- <Section title={u.priorQuestion} band>
- <p>{u.priorAnswer}</p><Comparison over u={u}/><p>{u.checkDelta}</p>
+ <Section title={u.priorQuestion} band aside={<>
+ <p>{u.priorAnswer}</p><p>{u.checkDelta}</p>
  <div className="spread"><button className="quiet" disabled={busy} onClick={()=>trial(true)}>{u.loadPrior}</button><small>{u.updated} <time dateTime="2026-12-22">2026-12-22</time></small></div>
+ </>}>
+ <Comparison over u={u}/>
  </Section></>
 }
