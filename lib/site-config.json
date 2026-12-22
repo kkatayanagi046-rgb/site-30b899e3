@@ -840,6 +840,7 @@
     }
   ],
   "footerNote": "本站独立运营，不隶属税务机关。估算不替代单位申报。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -847,6 +848,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }
