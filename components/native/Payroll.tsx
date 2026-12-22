@@ -1,6 +1,6 @@
 'use client';
 import {useRef,useState} from 'react';
-import {ToolFrame,PrimaryAction,Fields,Field} from '@/components/Layout';
+import {HeroTool,Section,ToolFrame,PrimaryAction,Fields,Field} from '@/components/Layout';
 import type {UiStrings} from '@/lib/ui-strings';
 import {blank,fields,amount,problem,reconcile,money,type Entry,type Slip,type FieldName} from '@/lib/payroll';
 const months=Array.from({length:12},(_,i)=>i+1);
@@ -12,12 +12,38 @@ function csv(rows:Entry[],u:UiStrings){
  const records=rows.map(r=>[`${r.month}${u.month}`,...fields.map(f=>fmt(amount(r.slip[f])??(f==='expense'?r.expense:f==='special'?amount(r.slip.social):f==='paid'?null:0),u)),...[r.base,r.tax,r.due===null?null:r.prior,r.due,r.missing.length?null:r.actual,r.net].map(v=>fmt(v,u)),difference(r,u),`${r.rate}% − ${money(r.quick)}${r.estimated?u.estimated:''}`]);
  return '\ufeff'+[headings,...records].map(row=>row.map(c=>`"${c}"`).join(',')).join('\r\n');
 }
-export default function Payroll({u}:{u:UiStrings}){
+function example(over:boolean){
+ return fresh().map((s,i)=>i>=3?s:{...s,gross:i===1?'36000':'16000',social:'1000',extra:'0',paid:['300',over?'1200':'1180','1000'][i]});
+}
+function Comparison({over,u}:{over:boolean;u:UiStrings}){
+ const entries=Array.from(reconcile(example(over).slice(0,3),1,false));
+ const caption=over?u.priorCaption:u.normalCaption;
+ return <div className="ss-scroll" tabIndex={0} role="region" aria-label={caption}><table>
+ <caption>{caption}</caption>
+ <thead><tr><th scope="col">{u.year}</th>{entries.map(r=><th scope="col" key={r.month}>{r.month}{u.month}</th>)}</tr></thead>
+ <tbody>{([['gross',u.gross],['social',u.contribution],['paid',u.paid],['base',u.base],['due',u.due],['delta',u.diff]] as const).map(([key,label])=><tr key={key}><th scope="row">{label}</th>{entries.map(r=>{
+ const value=key==='gross'||key==='social'?amount(r.slip[key]):r[key];
+ return <td key={r.month}>{key==='delta'&&value!==null&&value>0?'+':''}{value===null?u.gap:value/100}</td>
+ })}</tr>)}</tbody></table></div>
+}
+export default function Payroll({u,title}:{u:UiStrings;title:string}){
  const [start,setStart]=useState(1),[end,setEnd]=useState(1),[slips,setSlips]=useState(fresh),[estimate,setEstimate]=useState(false);
  const [rows,setRows]=useState<Entry[]>([]),[step,setStep]=useState<number|null>(null),[attempt,setAttempt]=useState(false);
  const [carried,setCarried]=useState<number[]>([]);
  const touched=useRef(new Set<number>());
  const [more,setMore]=useState(false);
+ const snapshot={start,end,slips,estimate,rows,attempt,carried,more,touched:touched.current};
+ const [original,setOriginal]=useState<typeof snapshot|null>(null);
+ function trial(over:boolean|null){
+  if(busy)return;
+  if(over!==null){
+   if(!original)setOriginal(snapshot);
+   touched.current=new Set();clear();setStart(1);setEnd(3);setSlips(example(over));setCarried([]);setEstimate(false);setMore(false);
+  }else if(original){
+   setStart(original.start);setEnd(original.end);setSlips(original.slips);setEstimate(original.estimate);setRows(original.rows);setAttempt(original.attempt);setCarried(original.carried);setMore(original.more);touched.current=original.touched;setOriginal(null);
+  }
+  requestAnimationFrame(()=>{document.getElementById('payroll')?.scrollIntoView()});
+ }
  const out=useRef<HTMLDivElement>(null);
  const active=months.filter(m=>m>=start&&m<=end),busy=step!==null;
  const invalid=active.flatMap(m=>fields.map(f=>({m,f,error:problem(slips[m-1],f)}))).find(x=>x.error);
@@ -58,14 +84,15 @@ export default function Payroll({u}:{u:UiStrings}){
   const hint=f==='paid'?u.optional:f==='gross'?u.yuan:f==='expense'?u.defaultExpense:f==='special'?u.defaultSpecial:f==='adjust'?u.signed:fields.indexOf(f)>3?u.zero:u.none;
   return <Field htmlFor={`${f}-${m}`} key={f} label={u[f]}><input data-tool-input={m===start?f:`${f}-${m}`} id={`${f}-${m}`} inputMode={f==='adjust'?'text':'decimal'} autoComplete="off" value={s[f]} placeholder={hint} onChange={e=>change(m,{...s,[f]:e.target.value})} aria-invalid={!!show} aria-describedby={show?`err-${m}-${f}`:undefined}/>{show&&error?<span className="warn" id={`err-${m}-${f}`}>{u[error]}</span>:null}</Field>})}</Fields>}
  const hint=invalid?`${invalid.error==='required'?u.missing:u.fix}${active.length>1?invalid.m+u.month:''}${u[invalid.f]}`:u.run;
- return <div data-tool="payroll" data-capability="payroll" data-operation="tool-spec" data-state={state} data-error={state==="error"?invalid?.error:undefined}><ToolFrame id="payroll" label={u.home}>
+ return <><HeroTool title={title}><div data-tool="payroll" data-capability="payroll" data-operation="tool-spec" data-state={state} data-error={state==="error"?invalid?.error:undefined}><ToolFrame id="payroll" label={u.home}>
  <form onSubmit={e=>{e.preventDefault();void run()}}>
  <fieldset disabled={busy} className="flow">
+ {original&&<div className="spread"><strong>{u.trial}</strong><button type="button" className="quiet" onClick={()=>trial(null)}>{u.restore}</button></div>}
  <div className="period"><strong>{u.year}</strong>{range('start',start)}{range('end',end)}</div>
  {active.some(m=>carried.includes(m))&&<small role="status">{active.filter(m=>carried.includes(m)).map(m=>m+u.month).join("、")}{u.recurring}</small>}
  {active.map(m=><div key={m} className="slip">{active.length>1&&<div className="spread"><strong>{m}{u.month}</strong>{m>start&&<button className="quiet" type="button" onClick={()=>change(m,{...slips[m-2]})}>{u.copyPrior}</button>}</div>}{inputs(m,fields.slice(0,4))}{['social','paid'].some(k=>Number(amount(slips[m-1][k as FieldName]))>Number(amount(slips[m-1].gross)))&&slips[m-1].gross&&<span className="warn">{u.editHint}</span>}</div>)}
  <details open={more} onToggle={e=>setMore(e.currentTarget.open)}><summary>{u.options}</summary><div className="flow">{active.map(m=><div key={m}>{active.length>1&&<strong>{m}{u.month}</strong>}{inputs(m,fields.slice(4))}</div>)}<label>{u.estimate}<select data-tool-input="estimate" value={estimate?'estimate':'keep'} onChange={e=>{clear();setEstimate(e.target.value==='estimate')}}><option value="keep">{u.keep}</option><option value="estimate">{u.byDue}</option></select></label></div></details>
- <PrimaryAction type="submit" data-jtbd-action="payroll" data-tool-primary="payroll" data-tool-run="payroll" aria-disabled={!!invalid||busy}>{busy?u.working:hint}</PrimaryAction>
+ <div className="spread"><PrimaryAction type="submit" data-jtbd-action="payroll" data-tool-primary="payroll" data-tool-run="payroll" aria-disabled={!!invalid||busy}>{busy?u.working:hint}</PrimaryAction></div>
  </fieldset></form>
  {busy&&<div role="status">{u.progress} {step} / {active.length} {u.monthUnit}<progress value={step??0} max={active.length} aria-label={u.progress}/></div>}
  {result&&<div className="answer" data-tool-output="payroll" ref={out}>
@@ -78,5 +105,14 @@ export default function Payroll({u}:{u:UiStrings}){
  <p>{r.estimated?u.priorEst:u.prior} {r.due===null?u.gap:money(r.prior)}，{u.expected} {fmt(r.due,u)}，{u.before} {fmt(r.paid,u)}，{u.net} {fmt(r.net,u)}</p></div>)}</details>
  <button className="quiet" onClick={()=>{clear();setStart(1);setEnd(1);setSlips(fresh());setCarried([]);touched.current.clear();setEstimate(false);setMore(false);focus(1,'gross')}}>{u.reset}</button>
  </div>}
- </ToolFrame></div>
+ </ToolFrame></div></HeroTool>
+ <Section title={u.dropQuestion}>
+ <p>{u.dropAnswer}</p><p>{u.sampleBasis}</p>
+ <Comparison over={false} u={u}/><p>{u.bracket}</p>
+ <div className="spread"><button className="quiet" disabled={busy} onClick={()=>trial(false)}>{u.loadNormal}</button><small>{u.trialHint}</small></div>
+ </Section>
+ <Section title={u.priorQuestion} band>
+ <p>{u.priorAnswer}</p><Comparison over u={u}/><p>{u.checkDelta}</p>
+ <div className="spread"><button className="quiet" disabled={busy} onClick={()=>trial(true)}>{u.loadPrior}</button><small>{u.updated} <time dateTime="2026-12-22">2026-12-22</time></small></div>
+ </Section></>
 }
