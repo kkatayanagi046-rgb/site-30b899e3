@@ -4,10 +4,10 @@ import type {PageSection} from '@/lib/content';
 import {Section,Points} from '@/components/Layout';
 import {SiteHeader,SiteFooter} from '@/components/site/SiteChrome';
 import {renderCopy} from './Copy';
-export function Sheet({page,children,lead}:{page:NativeRouteProps,children:ReactNode,lead?:ReactNode}){
+export function Sheet({page,children,lead,form}:{page:NativeRouteProps,children:ReactNode,lead?:ReactNode,form?:ReactNode}){
  const {content}=page;
  return <><SiteHeader {...page}/><main id="main" className="paper"><article>
- <Section title={content.h1} level={1} aside={lead}><p>{renderCopy(content.heroText)}</p></Section>
+ <Section title={content.h1} level={1} aside={lead}><p>{renderCopy(content.heroText)}</p>{form}</Section>
  {children}</article></main><SiteFooter {...page}/></>
 }
 export function TextBlock({s,band,children}:{s:PageSection,band?:boolean,children?:ReactNode}){
